@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simple REST Client</title>
     <link rel="stylesheet" href="./styles/styles.css">
+    <link rel="stylesheet" href="./styles/plugin-styles.css">
 </head>
 <body>
     <div class="container" id="mainContainer">
@@ -66,6 +67,14 @@
             <h1>Simple REST Client</h1>
             <div class="header-right">
                 <div class="header-actions">
+                    <button type="button" class="plugins-btn" id="pluginsBtn" aria-label="Plugins">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 2v4M15 2v4"></path>
+                            <path d="M4 6h16v4a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"></path>
+                            <path d="M12 17v5"></path>
+                        </svg>
+                        Plugins
+                    </button>
                     <button type="button" class="profiles-btn" id="profilesBtn" aria-label="Profiles">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -369,6 +378,26 @@
         </footer>
     </div>
 
+    <!-- Plugins Dialog -->
+    <div class="dialog-overlay" id="pluginsDialogOverlay">
+        <div class="dialog" id="pluginsDialog">
+            <div class="dialog-header">
+                <h2>Plugins</h2>
+                <button type="button" class="dialog-close" id="pluginsDialogClose">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="dialog-content">
+                <div class="plugins-list" id="pluginsList">
+                    <!-- Plugins will be rendered here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Profiles Dialog -->
     <div class="dialog-overlay" id="profilesDialogOverlay">
         <div class="dialog" id="profilesDialog">
@@ -419,18 +448,19 @@
         </div>
     </aside>
 
-    <script src="./scripts/toast.js"></script>
-    <script src="./scripts/db.js"></script>
-    <script src="./scripts/rest_client.js"></script>
-    <script src="./scripts/utils.js"></script>
-    <script src="./scripts/application.js"></script>
-    <script src="./scripts/profile.js"></script>
-    <script src="./scripts/tooltip.js"></script>
-    <script src="./scripts/env.js"></script>
-    <script src="./scripts/history.js"></script>
-    <script src="./scripts/submit.js"></script>
-    <script src="./scripts/scripts.js"></script>
-    <script src="./scripts/shortcut.js"></script>
-    <script src="./scripts/init.js"></script>
+    <script src="/scripts/toast.js"></script>
+    <script src="/scripts/db.js"></script>
+    <script src="/scripts/rest_client.js"></script>
+    <script src="/scripts/utils.js"></script>
+    <script src="/scripts/plugins.js"></script>
+    <script src="/scripts/application.js"></script>
+    <script src="/scripts/profile.js"></script>
+    <script src="/scripts/tooltip.js"></script>
+    <script src="/scripts/env.js"></script>
+    <script src="/scripts/history.js"></script>
+    <script src="/scripts/submit.js"></script>
+    <script src="/scripts/scripts.js"></script>
+    <script src="/scripts/shortcut.js"></script>
+    <script src="/scripts/init.js"></script>
 </body>
 </html>

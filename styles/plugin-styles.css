@@ -1,0 +1,121 @@
+/* Plugins feature styles */
+
+.plugins-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.plugins-btn:hover {
+    background: var(--bg-secondary);
+    border-color: var(--primary-color);
+}
+
+.plugins-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.plugins-list {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.plugins-empty {
+    color: var(--text-tertiary, var(--text-secondary));
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 2rem 1rem;
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-secondary);
+}
+
+.plugin-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.plugin-item:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--primary-color);
+}
+
+.plugin-item.success {
+    border-color: rgba(34, 197, 94, 0.4);
+}
+
+.plugin-item.failure {
+    border-color: rgba(239, 68, 68, 0.4);
+}
+
+.plugin-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+.plugin-status svg {
+    width: 20px;
+    height: 20px;
+}
+
+.plugin-item.success .plugin-status {
+    background: rgba(34, 197, 94, 0.12);
+    color: #22c55e;
+}
+
+.plugin-item.failure .plugin-status {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+}
+
+.plugin-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.plugin-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.plugin-message {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.plugin-item.failure .plugin-message {
+    color: #ef4444;
+}

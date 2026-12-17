@@ -189,9 +189,7 @@ submitBtn.addEventListener('click', async (e) => {
             requestHeaders[processEnvVarsInString(key)] = processEnvVarsInString(value)
         })
 
-        // Prepare final URL with query params
-        const finalUrl = Object.keys(queryParams).length > 0 ? 
-            `${processedUrl}?${new URLSearchParams(queryParams).toString()}` : processedUrl
+        const finalUrl = Object.keys(queryParams).length > 0 ? `${processedUrl}?${new URLSearchParams(queryParams).toString()}` : processedUrl
 
         try {
             let requestBody = undefined
@@ -221,20 +219,20 @@ submitBtn.addEventListener('click', async (e) => {
                 cookie
             })
 
+            const fullRequestInfo = {
+                id: Date.now(),
+                method: method,
+                url: finalUrl,
+                status: response.status,
+                statusText: response.statusText,
+                timestamp: new Date().toISOString(),
+                data: response.data,
+                headers: response.headers,
+                error: response.error
+            }
+
             // Save to history
-            saveResponseToHistory(
-                {
-                    id: Date.now(),
-                    method: method,
-                    url: finalUrl,
-                    status: response.status,
-                    statusText: response.statusText,
-                    timestamp: new Date().toISOString(),
-                    data: response.data,
-                    headers: response.headers,
-                    error: response.error
-                }
-            )
+            saveResponseToHistory(fullRequestInfo)
 
             if (response.status >= 400) {
                 const errorMessage = `${response.statusText} (${response.status})`
@@ -249,6 +247,9 @@ submitBtn.addEventListener('click', async (e) => {
                 showSuccess('Request sent successfully!', 2000)
                 displayResponse(response)
             }
+
+            // Notify plugins event: request
+            plugins_notify_event("request", fullRequestInfo)
         } catch (error) {
             const errorMessage = error.message || 'Network error'
             showWarning('Request failed', 5000)
@@ -262,6 +263,9 @@ submitBtn.addEventListener('click', async (e) => {
             }
             saveResponseToHistory(errHis)
             displayResponse(errHis)
+
+            // Notify plugins event: request
+            plugins_notify_event("request", errHis)
         } finally {
             setLoading(false)
         }
