@@ -14,6 +14,7 @@
 // the plugin is marked as failed so the dialog can show it.
 
 const pluginsBtn = document.getElementById('pluginsBtn');
+const pluginsBtnWrap = document.getElementById('pluginsBtnWrap');
 const pluginsDialogOverlay = document.getElementById('pluginsDialogOverlay');
 const pluginsDialogClose = document.getElementById('pluginsDialogClose');
 const pluginsList = document.getElementById('pluginsList');
@@ -23,16 +24,12 @@ const PLUGIN_NAME_REGEX = /^[a-zA-Z0-9_]+$/;
 let plugins = [];
 
 async function loadPluginManifest() {
-    try {
-        const res = await fetch('./plugins/manifest.json');
-        if (!res.ok) return [];
-        const data = await res.json();
-        if (Array.isArray(data)) return data;
-        if (data && Array.isArray(data.plugins)) return data.plugins;
-        return [];
-    } catch (e) {
-        return [];
-    }
+    const res = await fetch('./plugins/manifest.json');
+    if (!res.ok) throw new Error('Failed to load manifest.json (HTTP ' + res.status + ')');
+    const data = await res.json();
+    if (Array.isArray(data)) return data;
+    if (data && Array.isArray(data.plugins)) return data.plugins;
+    throw new Error('manifest.json has an unexpected format');
 }
 
 async function loadPlugin(name) {
@@ -67,8 +64,27 @@ async function loadPlugin(name) {
     }
 }
 
+function disablePluginsButton() {
+    if (!pluginsBtn) return;
+    pluginsBtn.disabled = true;
+    pluginsBtn.classList.add('plugins-btn-disabled');
+    if (pluginsBtnWrap) {
+        pluginsBtnWrap.setAttribute('data-tooltip', "Plugins are disabled since couldn't load manifest.json");
+        pluginsBtnWrap.classList.add('plugins-btn-wrap-disabled');
+    }
+    pluginsBtn.setAttribute('aria-disabled', 'true');
+}
+
 async function loadPlugins() {
-    const names = await loadPluginManifest();
+    let names;
+    try {
+        names = await loadPluginManifest();
+    } catch (e) {
+        console.error('Failed to load plugins manifest:', e);
+        disablePluginsButton();
+        plugins = [];
+        return plugins;
+    }
     const results = [];
     for (const name of names) {
         const result = await loadPlugin(name);
@@ -116,6 +132,7 @@ function renderPlugins() {
 }
 
 pluginsBtn.addEventListener('click', () => {
+    if (pluginsBtn.disabled) return;
     loadPlugins().then(() => {
         renderPlugins();
         pluginsDialogOverlay.classList.add('active');
