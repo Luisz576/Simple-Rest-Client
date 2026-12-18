@@ -90,6 +90,7 @@ function addProfile() {
         app.appDb.saveProfiles(app.profiles);
         renderProfiles();
         showSuccess('Profile created successfully', 'success');
+        plugins_notify_event("profile_create", { profile: newProfile });
     }
 }
 
@@ -98,10 +99,12 @@ function editProfile(id) {
     if (profile) {
         const newName = prompt('Enter new profile name:', profile.name);
         if (newName && newName.trim() !== '') {
+            const previousName = profile.name;
             profile.name = newName.trim();
             app.appDb.saveProfiles(app.profiles);
             renderProfiles();
             showSuccess('Profile updated successfully', 'success');
+            plugins_notify_event("profile_update", { profile, previousName });
         }
     }
 }
@@ -131,6 +134,7 @@ function deleteProfile(id) {
 
             renderProfiles();
             showSuccess('Profile and associated data deleted successfully', 'success');
+            plugins_notify_event("profile_delete", { profile });
         }
     } else if (app.profiles.length <= 1) {
         showWarning('You cannot delete the last profile.');
@@ -138,11 +142,13 @@ function deleteProfile(id) {
 }
 
 function selectProfile(id) {
+    const previousProfileId = app.currentProfileId;
     app.appDb.setCurrentProfileId(id);
     app.currentProfileId = id;
     renderProfiles();
     reloadApplicationData();
     showSuccess(`Profile "${app.profiles.find(p => p.id === id).name}" selected`, 'success');
+    plugins_notify_event("profile_switch", { profile: app.profiles.find(p => p.id === id), previousProfileId });
     // Optionally close the dialog
     profilesDialogOverlay.classList.remove('active');
 }

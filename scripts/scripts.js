@@ -76,6 +76,7 @@ function createRequestInFolder(folderId) {
         loadRequest(newId)
         renderDrawerItems()
         showSuccess('New request created')
+        plugins_notify_event("request_create", { request: newRequest })
         closeDrawer()
     }
 }
@@ -138,6 +139,8 @@ function saveRequest() {
     
     const config = getCurrentRequestConfig()
     const oldId = app.currentSelectedRequest.id
+    const existingIndex = app.savedRequests.findIndex(r => r.id === oldId)
+    const previousConfig = existingIndex !== -1 ? app.savedRequests[existingIndex].config : null
     
     // Update or create the request
     const index = app.savedRequests.findIndex(r => r.id === oldId)
@@ -146,10 +149,12 @@ function saveRequest() {
     } else {
         app.savedRequests.push({ ...currentSelectedRequest, config })
     }
+    const savedRequest = app.savedRequests.find(r => r.id === oldId)
     
     saveSavedRequests()
     renderDrawerItems()
     showSuccess('Request(s) saved successfully!')
+    plugins_notify_event("request_update", { request: savedRequest, previousConfig })
 }
 
 function initSavedRequests() {
@@ -1023,6 +1028,7 @@ function deleteRequest(id) {
         saveSavedRequests()
         renderDrawerItems()
         showSuccess('Request deleted')
+        plugins_notify_event("request_delete", { request: req })
     }
 }
 
